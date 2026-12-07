@@ -86,4 +86,5 @@ pipelines:
       - parallel:
           - step: *php
           - step: *prettier
+      # Leave this line out to keep the checks and tag releases by hand.
       - step: *release

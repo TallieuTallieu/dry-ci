@@ -34,7 +34,8 @@ release, and how the changelog is written.
 
 ## On a merge to the default branch
 
-The same checks run. When they pass, `bin/release`:
+The same checks run. When they pass, `bin/release` (unless the package
+[turned the release off](#turning-the-release-off)):
 
 1. finds the latest stable tag, `X.Y.Z` (or `vX.Y.Z` with `tag-prefix: v`). Pre-release tags
    such as `v4.1.0-beta.3` are ignored;
@@ -87,6 +88,37 @@ One marker at the end of the title overrides the bump of that pull request:
   bump, so several pull requests can be batched into one release.
 - **The title check** rejects a marker anywhere but the end, more than one, one in upper case,
   and `!` with `[minor]` or `[patch]`.
+
+### Turning the release off
+
+A package can keep the checks and make its tags by hand. On GitHub, set the `release` input to
+`false` in the package's `ci.yml`:
+
+```yaml
+jobs:
+  dry-ci:
+    uses: TallieuTallieu/dry-ci/.github/workflows/php-package.yml@v1
+    permissions:
+      contents: write
+    with:
+      release: false
+    secrets: inherit
+```
+
+Every check still runs, on pull requests and on pushes to the default branch, and the PR title
+is still checked. Only the release job is skipped: nothing is tagged, no `CHANGELOG.md` section
+is written and no GitHub Release is created. On Bitbucket, leave the `- step: *release` line
+out of the default branch pipeline in the package's `bitbucket-pipelines.yml`.
+
+Use it when a package's tags should come from a person rather than from its merges for a
+while, for example while it maintains an older release line that is tagged by hand.
+
+- **`[no release]` holds back one pull request.** The next merge without the marker releases
+  it, together with its own changes. `release: false` turns the release off for every merge,
+  until the input is removed again.
+- **Switching back on** works like a first run: the next merge bumps from the highest stable
+  tag, so that tag must be on the default branch and `CHANGELOG.md` must list it (see
+  [Before you start](setup.md#before-you-start)).
 
 ## The changelog
 
