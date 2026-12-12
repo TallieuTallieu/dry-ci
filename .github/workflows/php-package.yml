@@ -97,7 +97,7 @@ jobs:
           echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
           echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$GITHUB_ENV"
           ssh-add - <<< "$BITBUCKET_SSH_KEY"
-          ssh-keyscan bitbucket.org >> ~/.ssh/known_hosts
+          ssh-keyscan bitbucket.org ssh.bitbucket.org >> ~/.ssh/known_hosts
       - name: composer
         env:
           DRY_CI_COMPOSER_ARGS: ${{ inputs.composer-args }}
@@ -135,7 +135,7 @@ jobs:
           echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
           echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$GITHUB_ENV"
           ssh-add - <<< "$BITBUCKET_SSH_KEY"
-          ssh-keyscan bitbucket.org >> ~/.ssh/known_hosts
+          ssh-keyscan bitbucket.org ssh.bitbucket.org >> ~/.ssh/known_hosts
       - name: composer
         env:
           DRY_CI_COMPOSER_ARGS: ${{ inputs.composer-args }}
