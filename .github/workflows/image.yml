@@ -1,5 +1,4 @@
 # Builds the CI image docker/php and publishes it as
-# ghcr.io/tallieutallieu/dry-ci-php:8.4 (and :8.4-<commit> to pin or roll back).
 # Weekly rebuilds pick up PHP and Debian security patches.
 name: image
 
@@ -44,3 +43,4 @@ jobs:
         run: |
           docker run --rm ghcr.io/tallieutallieu/dry-ci-php:8.4 sh -c \
             'php -v && php -m | grep -xE "gd|exif|imagick|zip" | wc -l | grep -qx 4 && composer --version && git --version && ssh -V'
+lazytmux pr check: an added line
