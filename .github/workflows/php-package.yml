@@ -3,7 +3,8 @@
 # On pull requests: PR-title lint, composer, Prettier, PHPStan, Pest and composer audit.
 # On a push to the default branch: the same checks, then bin/release. The release
 # doesn't wait for the audit: a new advisory in a dependency shows as a failed
-# check but doesn't hold back unrelated releases.
+# check but doesn't hold back unrelated releases. With `release: false` the
+# checks still run on both events and the release job is skipped.
 name: dry-ci
 
 on:
@@ -33,6 +34,10 @@ on:
         description: dry-ci ref whose scripts to run; keep it on the same major as this workflow.
         type: string
         default: v1
+      release:
+        description: Run bin/release on a push to the default branch. Set false to keep only the checks and tag by hand.
+        type: boolean
+        default: true
     secrets:
       BITBUCKET_SSH_KEY:
         description: SSH key for private Bitbucket dependencies (e.g. dry3).
@@ -175,7 +180,7 @@ jobs:
 
   release:
     needs: [php, prettier]
-    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    if: inputs.release && github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     permissions:
       contents: write

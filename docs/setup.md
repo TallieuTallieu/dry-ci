@@ -99,7 +99,10 @@ On a new branch from the default branch:
    ```
 
    Leave out `with:` entries you don't need. Add `tag-prefix: v` for a package with `vX.Y.Z`
-   tags.
+   tags. Add `release: false` only for a package whose tags are made by hand for now (see
+   [Turning the release off](how-it-works.md#turning-the-release-off)); keep
+   `contents: write` under `permissions:` all the same, since the workflow still declares the
+   release job.
 3. **Add `CHANGELOG.md` to `.prettierignore`** (create the file if there is none). Releases
    write it.
 4. **Fix what the pre-flight checks found**: Prettier, the dry3 repository entry, a missing
@@ -172,7 +175,9 @@ On a new branch from `main`:
    [`bitbucket/bitbucket-pipelines.yml`](../bitbucket/bitbucket-pipelines.yml). For dry3 the
    marked lines stay as they are: `--tag-prefix v`, branch `main`, and no extra PHP extensions
    (the CI image `ghcr.io/tallieutallieu/dry-ci-php:8.4` already has what dry needs). The `dev`
-   branch pipeline goes away.
+   branch pipeline goes away. To keep the checks but tag by hand, leave the
+   `- step: *release` line out of the `main` pipeline (see
+   [Turning the release off](how-it-works.md#turning-the-release-off)).
 2. **Delete `.bitbucket/tag.sh`, `.bitbucket/prettier-check.sh` and
    `.bitbucket/phpstan-check.sh`**; `bin/check` and `bin/release` replace them.
 3. **Check `CHANGELOG.md`** against the latest tag, as in [Before you start](#before-you-start).
@@ -235,8 +240,9 @@ dry-sendcloud 3.0.3 also shipped two CI commits:
 
 - **Pull request titles** decide the release: `feat:` → minor, `fix:`/anything else → patch,
   `!` before the colon → major. See [How it works](how-it-works.md).
-- **Don't create tags or edit version numbers by hand.** Past `CHANGELOG.md` entries may be
-  edited; new ones come from the merged titles.
+- **Don't create tags or edit version numbers by hand**, unless the package
+  [turned the release off](how-it-works.md#turning-the-release-off). Past `CHANGELOG.md`
+  entries may be edited; new ones come from the merged titles.
 - **A package without PHPStan, tests or Prettier** passes with a warning for each. Adding them
   later needs no workflow change: dry-ci picks up `phpstan.neon`, `tests/` and Prettier in
   `package.json` by themselves.

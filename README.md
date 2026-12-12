@@ -42,6 +42,10 @@ jobs:
 A Bitbucket package copies [`bitbucket/bitbucket-pipelines.yml`](bitbucket/bitbucket-pipelines.yml),
 which fetches the same scripts at `v1`. [Setting up a package](docs/setup.md) has every step.
 
+A package that should keep the checks but tag its releases by hand sets `release: false` under
+`with:` (GitHub) or leaves the release step out of its pipeline (Bitbucket). See
+[Turning the release off](docs/how-it-works.md#turning-the-release-off).
+
 A dry project (a site) isn't versioned: it copies
 [`bitbucket/project-pipelines.yml`](bitbucket/project-pipelines.yml), which runs only the
 checks, on pull requests. See [Setting up a project](docs/projects.md).
@@ -77,6 +81,9 @@ A marker at the end of the title overrides the release. The section still comes 
   release.
 - **`[no release]`** holds a pull request back. Nothing is tagged; it is in the changelog of
   the next release and counts towards that release's bump. Every other merge releases.
+- **`release: false`** in a GitHub package's `ci.yml` turns the release off for every merge,
+  not just one pull request: the checks still run and tags are made by hand. See
+  [Turning the release off](docs/how-it-works.md#turning-the-release-off).
 - **One marker, at the end, in lower case.** `[major]` is the same as `!`; `!` with `[minor]`
   or `[patch]` is rejected.
 - **`!` before the colon** means breaking. Only the title counts: a `BREAKING CHANGE:` footer
